@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPS Overlay</title>
+    <link rel="stylesheet" href="styles/overlay.css">
+</head>
+<body>
+    <div class="overlay-container">
+        <div class="overlay-header">
+            <i class="overlay-icon">📊</i>
+            <span class="overlay-title">Performance</span>
+        </div>
+        
+        <div class="overlay-content">
+            <div class="metric-row" id="fpsRow">
+                <span class="metric-label">FPS:</span>
+                <span class="metric-value fps-value" id="overlayFPS">0</span>
+            </div>
+            
+            <div class="metric-row" id="cpuRow">
+                <span class="metric-label">CPU:</span>
+                <span class="metric-value" id="overlayCPU">0%</span>
+            </div>
+            
+            <div class="metric-row" id="gpuRow">
+                <span class="metric-label">GPU:</span>
+                <span class="metric-value" id="overlayGPU">0%</span>
+            </div>
+            
+            <div class="metric-row" id="ramRow">
+                <span class="metric-label">RAM:</span>
+                <span class="metric-value" id="overlayRAM">0%</span>
+            </div>
+        </div>
+        
+        <div class="overlay-footer">
+            <div class="fps-graph" id="fpsGraph"></div>
+        </div>
+    </div>
+
+    <script src="scripts/overlay-renderer.js"></script>
+</body>
+</html>

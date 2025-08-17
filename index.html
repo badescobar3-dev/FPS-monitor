@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPS Monitor</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-tachometer-alt"></i>
+                <h1>FPS Monitor</h1>
+                <div class="header-controls">
+                    <button id="toggleOverlayBtn" class="btn btn-primary">
+                        <i class="fas fa-eye"></i>
+                        Toggle Overlay
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <!-- Performance Dashboard -->
+            <section class="performance-section">
+                <h2><i class="fas fa-chart-line"></i> Real-time Performance</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="metric-content">
+                            <div class="metric-value" id="fpsValue">0</div>
+                            <div class="metric-label">FPS</div>
+                            <div class="metric-average">Avg: <span id="fpsAvg">0</span></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <div class="metric-content">
+                            <div class="metric-value" id="cpuValue">0</div>
+                            <div class="metric-label">CPU %</div>
+                            <div class="metric-bar">
+                                <div class="metric-bar-fill" id="cpuBar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-memory"></i>
+                        </div>
+                        <div class="metric-content">
+                            <div class="metric-value" id="gpuValue">0</div>
+                            <div class="metric-label">GPU %</div>
+                            <div class="metric-bar">
+                                <div class="metric-bar-fill" id="gpuBar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-hdd"></i>
+                        </div>
+                        <div class="metric-content">
+                            <div class="metric-value" id="ramValue">0</div>
+                            <div class="metric-label">RAM %</div>
+                            <div class="metric-bar">
+                                <div class="metric-bar-fill" id="ramBar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Chart -->
+                <div class="chart-container">
+                    <canvas id="performanceChart" width="800" height="300"></canvas>
+                </div>
+            </section>
+
+            <!-- Settings Panel -->
+            <section class="settings-section">
+                <h2><i class="fas fa-cog"></i> Settings</h2>
+                
+                <div class="settings-grid">
+                    <!-- Overlay Settings -->
+                    <div class="settings-group">
+                        <h3>Overlay Settings</h3>
+                        
+                        <div class="setting-item">
+                            <label>Opacity</label>
+                            <input type="range" id="opacitySlider" min="0.1" max="1.0" step="0.1" value="0.8">
+                            <span id="opacityValue">80%</span>
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Update Interval (ms)</label>
+                            <input type="number" id="updateInterval" min="100" max="5000" step="100" value="1000">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Display Options</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" id="showFPS" checked> Show FPS</label>
+                                <label><input type="checkbox" id="showCPU" checked> Show CPU</label>
+                                <label><input type="checkbox" id="showGPU" checked> Show GPU</label>
+                                <label><input type="checkbox" id="showRAM" checked> Show RAM</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Logging Settings -->
+                    <div class="settings-group">
+                        <h3>Data Logging</h3>
+                        
+                        <div class="setting-item">
+                            <label><input type="checkbox" id="enableLogging" checked> Enable Logging</label>
+                        </div>
+
+                        <div class="setting-item">
+                            <label>History Length</label>
+                            <input type="number" id="historyLength" min="10" max="1000" value="100">
+                        </div>
+
+                        <div class="setting-actions">
+                            <button id="exportLogsBtn" class="btn btn-secondary">
+                                <i class="fas fa-download"></i>
+                                Export Logs
+                            </button>
+                            <button id="clearLogsBtn" class="btn btn-danger">
+                                <i class="fas fa-trash"></i>
+                                Clear Logs
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button id="saveSettingsBtn" class="btn btn-success">
+                        <i class="fas fa-save"></i>
+                        Save Settings
+                    </button>
+                    <button id="resetSettingsBtn" class="btn btn-warning">
+                        <i class="fas fa-undo"></i>
+                        Reset to Defaults
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="scripts/renderer.js"></script>
+</body>
+</html>
